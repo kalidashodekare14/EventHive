@@ -42,6 +42,18 @@ const eventCreateFromDB = async (payload: IEvent, organizer_id: number) => {
   return result;
 };
 
+const allEventFromDB = async (search: string) => {
+  const events = await pool.query(
+    `
+    SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1
+    `,
+    [`%${search}%`],
+  );
+
+  return events;
+};
+
 export const eventService = {
   eventCreateFromDB,
+  allEventFromDB,
 };
