@@ -16,6 +16,21 @@ const userSignUp = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
+const userLogin = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const result = await authService.loginFromDB(req.body);
+    sendResponse(res, {
+      success: true,
+      statusCode: 200,
+      message: "Login successful",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const authController = {
   userSignUp,
+  userLogin,
 };
