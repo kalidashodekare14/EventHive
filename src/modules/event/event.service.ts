@@ -1,11 +1,10 @@
 import { pool } from "../../config/db";
 import { AppError } from "../../utils/AppError";
+import type { IEvent } from "./event.interface";
 
-const eventCreateFromDB = async (payload: any) => {
+const eventCreateFromDB = async (payload: IEvent, organizer_id: number) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
-
-  const organizer_id = 5;
 
   if (
     !title ||

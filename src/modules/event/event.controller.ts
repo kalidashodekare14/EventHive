@@ -4,7 +4,8 @@ import sendResponse from "../../utils/sendResponse";
 
 const eventCreate = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const result = await eventService.eventCreateFromDB(req.body);
+    const organizer_id = req?.user?.id;
+    const result = await eventService.eventCreateFromDB(req.body, organizer_id);
     sendResponse(res, {
       success: true,
       statusCode: 201,
@@ -16,7 +17,6 @@ const eventCreate = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
-
 export const eventController = {
-    eventCreate
-}
+  eventCreate,
+};
