@@ -1,0 +1,55 @@
+import { pool } from "../../config/db";
+import { AppError } from "../../utils/AppError";
+import type { IBooking } from "./booking.interface";
+
+const bookingEventFromDB = async (userId: number, payload: IBooking) => {
+  const { event_id, tickets_booked } = payload;
+
+  if (!event_id || !tickets_booked) {
+    throw new AppError("Event Id and Tickets booked is required", 400);
+  }
+
+  const event = await pool.query(
+    `
+        SELECT * FROM events WHERE id=$1
+        `,
+    [event_id],
+  );
+
+  const booking = await pool.query(
+    `
+    SELECT * FROM events WHERE id=$1
+    `,
+    [event_id],
+  );
+
+  if (event.rowCount === 0) {
+    throw new AppError("Event not found", 404);
+  }
+
+  if (event.rows[0].organizer_id === userId) {
+    throw new AppError("Organizers cannot book their own events", 403);
+  }
+
+  if (new Date() >= event.rows[0].date) {
+    throw new AppError("The Event date has expired", 400);
+  }
+
+  if (event.rows[0].available_seats >= booking.rows[0].tickets_booked) {
+    throw new AppError("Insufficient seats", 400);
+  }
+
+  const result = await pool.query(
+    `
+    INSERT INTO bookings(event_id, attendee_id, tickets_booked, total_price)
+    VALUES($1, $2, $3, $4) RETURNING *
+    `,
+    [event_id, userId, tickets_booked, event.rows[0].price * tickets_booked],
+  );
+
+  return result;
+};
+
+export const bookingService = {
+  bookingEventFromDB,
+};

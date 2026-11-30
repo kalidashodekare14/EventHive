@@ -11,15 +11,11 @@ const globalErrorHandler = (
   let message = "Internal Server Error";
 
   if (error instanceof AppError) {
-    console.error(error.stack);
-
     statusCode = error.statusCode;
     message = error.message;
   }
 
   if (error instanceof Error) {
-    console.error(error.stack);
-
     message = error.message;
   }
 
