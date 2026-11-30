@@ -51,6 +51,26 @@ const singelEvents = async (
   }
 };
 
+const eventUpdate = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const organizerId = req.user?.id;
+    const result = await eventService.eventUpdateFromDB(
+      organizerId,
+      id as string,
+      req.body,
+    );
+    sendResponse(res, {
+      success: true,
+      statusCode: 200,
+      message: "Event updated successfully",
+      data: result.rows[0],
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 const eventDelete = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params;
@@ -70,5 +90,6 @@ export const eventController = {
   eventCreate,
   allEvents,
   singelEvents,
-  eventDelete
+  eventUpdate,
+  eventDelete,
 };

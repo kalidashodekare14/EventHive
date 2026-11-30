@@ -39,6 +39,17 @@ const bookingEventFromDB = async (userId: number, payload: IBooking) => {
     throw new AppError("Insufficient seats", 400);
   }
 
+  await pool.query(
+    `
+    UPDATE events
+    SET
+    available_seats = $1,
+    updated_at = NOW()
+    WHERE id = $2
+    `,
+    [event.rows[0].available_seats - tickets_booked, event_id],
+  );
+
   const result = await pool.query(
     `
     INSERT INTO bookings(event_id, attendee_id, tickets_booked, total_price)

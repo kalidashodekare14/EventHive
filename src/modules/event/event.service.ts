@@ -76,31 +76,93 @@ const singelEventFromDB = async (id: string) => {
   return result;
 };
 
-const eventUpdateFromDB = async (id: string, payload: IEvent) => {
+const eventUpdateFromDB = async (
+  organizerId: number,
+  eventId: string,
+  payload: IEvent,
+) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
 
-  if (
-    !title ||
-    !description ||
-    !category ||
-    !date ||
-    !location ||
-    !total_seats ||
-    !price
-  ) {
+  const event = await pool.query(
+    `
+      SELECT * FROM events WHERE id=$1
+      `,
+    [eventId],
+  );
+
+  if (event.rowCount === 0) {
+    throw new AppError("Event not found", 404);
+  }
+
+  if (event.rows[0].organizer_id !== organizerId) {
+    throw new AppError("You are not the owner for this event", 403);
+  }
+
+  const atLeastOneFiled = [
+    title,
+    description,
+    category,
+    date,
+    location,
+    total_seats,
+    price,
+  ].some((filed) => filed !== undefined);
+
+  if (!atLeastOneFiled) {
     throw new AppError(
-      "Title, Description, Category, Date, Location, Total Seats, Price is required",
+      "Title, Description, Category, Date, Location, Total Seats, Price is at least one required",
       400,
     );
   }
 
-  const sold = await pool.query(
+  const booking = await pool.query(
     `
-    SELECT * FROM bookings WHERE id=$1 AND status=$2
+    SELECT * FROM bookings WHERE event_id=$1 AND status=$2
     `,
-    [id, "confirmed"],
+    [eventId, "confirmed"],
   );
+
+  const sold = booking.rows
+    .map((b) => b.tickets_booked)
+    .reduce((sum, totalBooked) => (sum += totalBooked));
+  console.log(sold);
+
+  if (total_seats <= sold) {
+    throw new AppError("Total seats below tickets sold", 400);
+  }
+
+  const available_seats = total_seats && total_seats - sold;
+
+  const result = await pool.query(
+    `
+    UPDATE events
+    SET
+    title = COALESCE($1, title),
+    description = COALESCE($2, description),
+    category = COALESCE($3, category),
+    date = COALESCE($4, date),
+    location = COALESCE($5, location),
+    total_seats = COALESCE($6, total_seats),
+    available_seats = COALESCE($7, available_seats),
+    price = COALESCE($8, price),
+    updated_at = NOW()
+    WHERE id=$9 RETURNING *
+    `,
+    [
+      title,
+      description,
+      category,
+      date,
+      location,
+      total_seats,
+      available_seats,
+      price,
+      eventId,
+    ],
+  );
+
+  return result;
 };
 
 const eventDelectFromDB = async (id: string) => {
@@ -133,5 +195,6 @@ export const eventService = {
   eventCreateFromDB,
   allEventFromDB,
   singelEventFromDB,
+  eventUpdateFromDB,
   eventDelectFromDB,
 };
