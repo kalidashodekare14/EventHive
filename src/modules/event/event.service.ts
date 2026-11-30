@@ -69,11 +69,15 @@ const singelEventFromDB = async (id: string) => {
     [id],
   );
 
+  if (result.rowCount === 0) {
+    throw new AppError("Event not found", 404);
+  }
+
   return result;
 };
 
 export const eventService = {
   eventCreateFromDB,
   allEventFromDB,
-  singelEventFromDB
+  singelEventFromDB,
 };
