@@ -76,8 +76,62 @@ const singelEventFromDB = async (id: string) => {
   return result;
 };
 
+const eventUpdateFromDB = async (id: string, payload: IEvent) => {
+  const { title, description, category, date, location, total_seats, price } =
+    payload;
+
+  if (
+    !title ||
+    !description ||
+    !category ||
+    !date ||
+    !location ||
+    !total_seats ||
+    !price
+  ) {
+    throw new AppError(
+      "Title, Description, Category, Date, Location, Total Seats, Price is required",
+      400,
+    );
+  }
+
+  const sold = await pool.query(
+    `
+    SELECT * FROM bookings WHERE id=$1 AND status=$2
+    `,
+    [id, "confirmed"],
+  );
+};
+
+const eventDelectFromDB = async (id: string) => {
+  const event = await pool.query(
+    `
+    SELECT * FROM events WHERE id=$1
+    `,
+    [id],
+  );
+
+  if (event.rowCount === 0) {
+    throw new AppError("Event not found", 404);
+  }
+
+  if (event.rows[0].status === "confirmed") {
+    throw new AppError("Event has confirmed booking", 400);
+  }
+
+  const result = await pool.query(
+    `
+    DELETE FROM events WHERE id=$1
+    `,
+    [id],
+  );
+
+  return result;
+};
+
 export const eventService = {
   eventCreateFromDB,
   allEventFromDB,
   singelEventFromDB,
+  eventDelectFromDB,
 };
