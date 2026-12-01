@@ -66,7 +66,8 @@ const bookingEventDataGetFromDB = async (userId: number) => {
     ) AS event
     FROM bookings b 
     JOIN events e ON b.event_id = e.id
-    WHERE b.attendee_id= $1;
+    WHERE b.attendee_id= $1
+    ORDER BY b.updated_at DESC;
     `,
     [userId],
   );
@@ -74,7 +75,11 @@ const bookingEventDataGetFromDB = async (userId: number) => {
   return result;
 };
 
-const bookingEventCancelFromDB = async (userId: number, bookingId: string) => {
+const bookingEventCancelFromDB = async (userId: number, bookingId: number) => {
+  if (!Number.isInteger(bookingId) || bookingId <= 0) {
+    throw new AppError("Invalid ID", 400);
+  }
+
   const booking = await pool.query(
     `
     SELECT * FROM bookings WHERE id=$1 

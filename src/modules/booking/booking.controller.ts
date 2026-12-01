@@ -46,12 +46,12 @@ const eventBookingCancel = async (
   next: NextFunction,
 ) => {
   try {
-    const bookingId = req.params.id;
+    const bookingId = Number(req.params.id);
     const userId = req.user?.id;
     
     const result = await bookingService.bookingEventCancelFromDB(
       userId,
-      bookingId as string,
+      bookingId,
     );
 
     sendResponse(res, {
