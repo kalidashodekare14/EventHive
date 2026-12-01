@@ -81,7 +81,65 @@ const bookingEventDataGetFromDB = async (userId: number) => {
   return result;
 };
 
+const bookingEventCancelFromDB = async (userId: number, bookingId: string) => {
+  const booking = await pool.query(
+    `
+    SELECT * FROM bookings WHERE id=$1 
+    `,
+    [bookingId],
+  );
+
+  if (booking.rowCount === 0) {
+    throw new AppError("Booking not found", 404);
+  }
+
+  const event = await pool.query(
+    `
+    SELECT * FROM events WHERE id=$1
+    `,
+    [booking.rows[0].event_id],
+  );
+
+  if (booking.rows[0].attendee_id !== userId) {
+    throw new AppError("Booking belongs to another user", 403);
+  }
+
+  if (booking.rows[0].status === "cancelled") {
+    throw new AppError("The booking already cancelled", 409);
+  }
+
+  if (new Date() >= event.rows[0].date) {
+    throw new AppError("Event already passed", 400);
+  }
+
+  await pool.query(
+    `
+    UPDATE events
+    SET
+    available_seats=$1
+    WHERE id=$2
+    `,
+    [
+      event.rows[0].available_seats + booking.rows[0].tickets_booked,
+      event.rows[0].id,
+    ],
+  );
+
+  const result = await pool.query(
+    `
+    UPDATE bookings
+    SET
+    status =$1
+    WHERE id=$2 RETURNING *
+    `,
+    ["cancelled", bookingId],
+  );
+
+  return result;
+};
+
 export const bookingService = {
   bookingEventFromDB,
   bookingEventDataGetFromDB,
+  bookingEventCancelFromDB,
 };
