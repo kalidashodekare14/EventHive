@@ -38,8 +38,8 @@ const singelEvents = async (
   next: NextFunction,
 ) => {
   try {
-    const { id } = req.params;
-    const result = await eventService.singelEventFromDB(id as string);
+    const id = Number(req.params.id);
+    const result = await eventService.singelEventFromDB(id);
     sendResponse(res, {
       success: true,
       statusCode: 200,
@@ -53,11 +53,11 @@ const singelEvents = async (
 
 const eventUpdate = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
     const organizerId = req.user?.id;
     const result = await eventService.eventUpdateFromDB(
       organizerId,
-      id as string,
+      id,
       req.body,
     );
     sendResponse(res, {
@@ -73,8 +73,9 @@ const eventUpdate = async (req: Request, res: Response, next: NextFunction) => {
 
 const eventDelete = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { id } = req.params;
-    const result = await eventService.eventDelectFromDB(id as string);
+    const eventId = Number(req.params.id);
+    const userId = Number(req.user?.id);
+    const result = await eventService.eventDeleteFromDB(userId, eventId);
     sendResponse(res, {
       success: true,
       statusCode: 200,

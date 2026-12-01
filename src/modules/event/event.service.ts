@@ -43,17 +43,27 @@ const eventCreateFromDB = async (payload: IEvent, organizer_id: number) => {
 };
 
 const allEventFromDB = async (search: string) => {
+  const searchTerm = search?.trim() ? `%${search}%` : null;
+
   const events = await pool.query(
     `
-    SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1
+    SELECT * FROM events 
+    WHERE $1::text IS NULL 
+    OR title ILIKE $1 
+    OR description ILIKE $1
+    ORDER BY created_at DESC
     `,
-    [`%${search}%`],
+    [searchTerm],
   );
 
   return events;
 };
 
-const singelEventFromDB = async (id: string) => {
+const singelEventFromDB = async (id: number) => {
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new AppError("Invalid ID", 400);
+  }
+
   const result = await pool.query(
     `
     SELECT e.*,
@@ -78,26 +88,17 @@ const singelEventFromDB = async (id: string) => {
 
 const eventUpdateFromDB = async (
   organizerId: number,
-  eventId: string,
+  eventId: number,
   payload: IEvent,
 ) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
 
-  const event = await pool.query(
-    `
-      SELECT * FROM events WHERE id=$1
-      `,
-    [eventId],
-  );
-
-  if (event.rowCount === 0) {
-    throw new AppError("Event not found", 404);
+  if (!Number.isInteger(eventId) || eventId <= 0) {
+    throw new AppError("Invalid ID", 400);
   }
 
-  if (event.rows[0].organizer_id !== organizerId) {
-    throw new AppError("You are not the owner for this event", 403);
-  }
+  console.log("checking eventid", eventId);
 
   const atLeastOneFiled = [
     title,
@@ -114,6 +115,21 @@ const eventUpdateFromDB = async (
       "Title, Description, Category, Date, Location, Total Seats, Price is at least one required",
       400,
     );
+  }
+
+  const event = await pool.query(
+    `
+      SELECT * FROM events WHERE id=$1
+      `,
+    [eventId],
+  );
+
+  if (event.rowCount === 0) {
+    throw new AppError("Event not found", 404);
+  }
+
+  if (event.rows[0].organizer_id !== organizerId) {
+    throw new AppError("You are not the owner for this event", 403);
   }
 
   const booking = await pool.query(
@@ -165,19 +181,30 @@ const eventUpdateFromDB = async (
   return result;
 };
 
-const eventDelectFromDB = async (id: string) => {
+const eventDeleteFromDB = async (userId: number, eventId: number) => {
   const event = await pool.query(
     `
     SELECT * FROM events WHERE id=$1
     `,
-    [id],
+    [eventId],
   );
 
   if (event.rowCount === 0) {
     throw new AppError("Event not found", 404);
   }
 
-  if (event.rows[0].status === "confirmed") {
+  if (event.rows[0].organizer_id !== userId) {
+    throw new AppError("You are not owner for this event", 403);
+  }
+
+  const booking = await pool.query(
+    `
+    SELECT * FROM bookings WHERE event_id=$1 AND status = 'confirmed' LIMIT 1
+    `,
+    [event.rows[0].id],
+  );
+
+  if (booking.rows.length > 0) {
     throw new AppError("Event has confirmed booking", 400);
   }
 
@@ -185,7 +212,7 @@ const eventDelectFromDB = async (id: string) => {
     `
     DELETE FROM events WHERE id=$1
     `,
-    [id],
+    [eventId],
   );
 
   return result;
@@ -196,5 +223,5 @@ export const eventService = {
   allEventFromDB,
   singelEventFromDB,
   eventUpdateFromDB,
-  eventDelectFromDB,
+  eventDeleteFromDB,
 };
