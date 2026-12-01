@@ -61,6 +61,27 @@ const bookingEventFromDB = async (userId: number, payload: IBooking) => {
   return result;
 };
 
+const bookingEventDataGetFromDB = async (userId: number) => {
+  const result = await pool.query(
+    `
+    SELECT b.id, b.tickets_booked, b.total_price, b.status, b.created_at ,
+    json_build_object(
+    'id', e.id,
+    'title', e.title,
+    'date', e.date, 
+    'location', e.location
+    ) AS event
+    FROM bookings b 
+    JOIN events e ON b.event_id = e.id
+    WHERE b.attendee_id= $1;
+    `,
+    [userId],
+  );
+
+  return result;
+};
+
 export const bookingService = {
   bookingEventFromDB,
+  bookingEventDataGetFromDB,
 };
