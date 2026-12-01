@@ -16,13 +16,6 @@ const bookingEventFromDB = async (userId: number, payload: IBooking) => {
     [event_id],
   );
 
-  const booking = await pool.query(
-    `
-    SELECT * FROM events WHERE id=$1
-    `,
-    [event_id],
-  );
-
   if (event.rowCount === 0) {
     throw new AppError("Event not found", 404);
   }
@@ -31,11 +24,11 @@ const bookingEventFromDB = async (userId: number, payload: IBooking) => {
     throw new AppError("Organizers cannot book their own events", 403);
   }
 
-  if (new Date() >= event.rows[0].date) {
+  if (new Date() > event.rows[0].date) {
     throw new AppError("The Event date has expired", 400);
   }
 
-  if (event.rows[0].available_seats >= booking.rows[0].tickets_booked) {
+  if (event.rows[0].available_seats < tickets_booked) {
     throw new AppError("Insufficient seats", 400);
   }
 

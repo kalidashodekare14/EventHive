@@ -144,7 +144,7 @@ const eventUpdateFromDB = async (
     .reduce((sum, totalBooked) => (sum += totalBooked));
   console.log(sold);
 
-  if (total_seats <= sold) {
+  if (total_seats < sold) {
     throw new AppError("Total seats below tickets sold", 400);
   }
 
