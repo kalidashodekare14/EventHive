@@ -116,7 +116,8 @@ const bookingEventCancelFromDB = async (userId: number, bookingId: string) => {
     `
     UPDATE events
     SET
-    available_seats=$1
+    available_seats=$1,
+    updated_at = NOW()
     WHERE id=$2
     `,
     [
@@ -129,7 +130,8 @@ const bookingEventCancelFromDB = async (userId: number, bookingId: string) => {
     `
     UPDATE bookings
     SET
-    status =$1
+    status =$1,
+    updated_at = NOW()
     WHERE id=$2 RETURNING *
     `,
     ["cancelled", bookingId],
