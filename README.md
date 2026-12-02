@@ -52,7 +52,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-- ** Success Response: (201 Created) **
+- **Success Response: (201 Created)**
 
 ```json
 {
@@ -82,7 +82,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-- ** Success Response: (200 Ok) **
+- **Success Response: (200 Ok)**
 
 ```json
 {
@@ -121,7 +121,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-- ** Success Response: (201 Created) **
+- **Success Response: (201 Created)**
 
 ```json
 {
@@ -229,30 +229,30 @@ JWT_EXPIRES_IN=7d
 ```json
 {
   "total_seats": 60,
-  "price": 2000.00
+  "price": 2000.0
 }
 ```
 
-- ** Success Response: (200 Ok) **
+- **Success Response: (200 Ok)**
 
 ```json
 {
-    "success": true,
-    "message": "Event updated successfully",
-    "data": {
-        "id": 7,
-        "title": "AI Agents & RAG Pipeline Engineering",
-        "description": "Building production-grade retrieval-augmented generation systems with vector databases and tool calling.",
-        "category": "tech",
-        "date": "2027-01-03T04:00:00.000Z",
-        "location": "Gulshan Avenue Digital Hub, Dhaka",
-        "total_seats": 60,
-        "available_seats": 60,
-        "price": "2000.00",
-        "organizer_id": 4,
-        "created_at": "2026-12-02T01:07:04.244Z",
-        "updated_at": "2026-12-02T01:38:11.116Z"
-    }
+  "success": true,
+  "message": "Event updated successfully",
+  "data": {
+    "id": 7,
+    "title": "AI Agents & RAG Pipeline Engineering",
+    "description": "Building production-grade retrieval-augmented generation systems with vector databases and tool calling.",
+    "category": "tech",
+    "date": "2027-01-03T04:00:00.000Z",
+    "location": "Gulshan Avenue Digital Hub, Dhaka",
+    "total_seats": 60,
+    "available_seats": 60,
+    "price": "2000.00",
+    "organizer_id": 4,
+    "created_at": "2026-12-02T01:07:04.244Z",
+    "updated_at": "2026-12-02T01:38:11.116Z"
+  }
 }
 ```
 
@@ -265,9 +265,9 @@ JWT_EXPIRES_IN=7d
 
 ```json
 {
-    "success": true,
-    "message": "Event deleted successfully",
-    "data": null
+  "success": true,
+  "message": "Event deleted successfully",
+  "data": null
 }
 ```
 
@@ -279,6 +279,7 @@ JWT_EXPIRES_IN=7d
 - **Access:** Protected (attendee or organizer)
 - **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
 - **Request Body:**
+
 ```json
 {
   "event_id": 9,
@@ -286,22 +287,22 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-- ** Success Response: (201 Created) **
+- **Success Response: (201 Created)**
 
 ```json
 {
-    "success": true,
-    "message": "Tickets booked successfully",
-    "data": {
-        "id": 9,
-        "event_id": 9,
-        "attendee_id": 2,
-        "tickets_booked": 5,
-        "total_price": "10000.00",
-        "status": "confirmed",
-        "created_at": "2026-12-02T01:53:33.836Z",
-        "updated_at": "2026-12-02T01:53:33.836Z"
-    }
+  "success": true,
+  "message": "Tickets booked successfully",
+  "data": {
+    "id": 9,
+    "event_id": 9,
+    "attendee_id": 2,
+    "tickets_booked": 5,
+    "total_price": "10000.00",
+    "status": "confirmed",
+    "created_at": "2026-12-02T01:53:33.836Z",
+    "updated_at": "2026-12-02T01:53:33.836Z"
+  }
 }
 ```
 
@@ -311,25 +312,26 @@ JWT_EXPIRES_IN=7d
 - **Access:** Protected (any authenticated user; returns only the bookings of req.user.id, newest first)
 - **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
 - **Request Body:**
+
 ```json
 {
-    "success": true,
-    "message": "Bookings retrieved successfully",
-    "data": [
-        {
-            "id": 9,
-            "tickets_booked": 5,
-            "total_price": "10000.00",
-            "status": "confirmed",
-            "created_at": "2026-12-02T01:53:33.836Z",
-            "event": {
-                "id": 9,
-                "title": "AI Agents & RAG Pipeline Engineering",
-                "date": "2027-01-03T04:00:00+00:00",
-                "location": "Gulshan Avenue Digital Hub, Dhaka"
-            }
-        }
-    ]
+  "success": true,
+  "message": "Bookings retrieved successfully",
+  "data": [
+    {
+      "id": 9,
+      "tickets_booked": 5,
+      "total_price": "10000.00",
+      "status": "confirmed",
+      "created_at": "2026-12-02T01:53:33.836Z",
+      "event": {
+        "id": 9,
+        "title": "AI Agents & RAG Pipeline Engineering",
+        "date": "2027-01-03T04:00:00+00:00",
+        "location": "Gulshan Avenue Digital Hub, Dhaka"
+      }
+    }
+  ]
 }
 ```
 
@@ -339,19 +341,20 @@ JWT_EXPIRES_IN=7d
 - **Access:** Protected (any authenticated user, attendee or organizer, who owns the booking)
 - **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
 - **Request Body:**
+
 ```json
 {
-    "success": true,
-    "message": "Booking cancelled successfully",
-    "data": {
-        "id": 9,
-        "event_id": 9,
-        "attendee_id": 2,
-        "tickets_booked": 5,
-        "total_price": "10000.00",
-        "status": "cancelled",
-        "created_at": "2026-12-02T01:53:33.836Z",
-        "updated_at": "2026-12-02T02:00:10.160Z"
-    }
-} 
+  "success": true,
+  "message": "Booking cancelled successfully",
+  "data": {
+    "id": 9,
+    "event_id": 9,
+    "attendee_id": 2,
+    "tickets_booked": 5,
+    "total_price": "10000.00",
+    "status": "cancelled",
+    "created_at": "2026-12-02T01:53:33.836Z",
+    "updated_at": "2026-12-02T02:00:10.160Z"
+  }
+}
 ```
