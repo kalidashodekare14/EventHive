@@ -82,7 +82,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-- ** Success Response: (201 Created) **
+- ** Success Response: (201 Ok) **
 
 ```json
 {
@@ -95,6 +95,126 @@ JWT_EXPIRES_IN=7d
             "name": "Kevin Claxton",
             "email": "kevin@eventhive.com",
             "role": "organizer"
+        }
+    }
+}
+```
+
+
+### 2. Events Module
+
+#### Create Event
+
+- **Endpoint:** `POST /events`
+- **Access:** Protected (organizer role only)
+- **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
+- **Request Body:**
+
+```json
+{
+  "title": "AI Agents & RAG Pipeline Engineering",
+  "description": "Building production-grade retrieval-augmented generation systems with vector databases and tool calling.",
+  "category": "tech",
+  "date": "2027-01-03T04:00:00.000Z",
+  "location": "Gulshan Avenue Digital Hub, Dhaka",
+  "total_seats": 55,
+  "price": 1900.00
+}
+```
+
+- ** Success Response: (201 Created) **
+
+```json
+{
+    "success": true,
+    "message": "Event created successfully",
+    "data": {
+        "id": 7,
+        "title": "AI Agents & RAG Pipeline Engineering",
+        "description": "Building production-grade retrieval-augmented generation systems with vector databases and tool calling.",
+        "category": "tech",
+        "date": "2027-01-03T04:00:00.000Z",
+        "location": "Gulshan Avenue Digital Hub, Dhaka",
+        "total_seats": 55,
+        "available_seats": 55,
+        "price": "1900.00",
+        "organizer_id": 4,
+        "created_at": "2026-12-02T01:07:04.244Z",
+        "updated_at": "2026-12-02T01:07:04.244Z"
+    }
+}
+```
+
+#### Get All Events (With Optional Search Query)
+
+- **Endpoint:** `GET /events (or GET /events?search=Agents)`
+- **Access:** Public
+- **Success Response (200 OK):**
+
+```json
+{
+    "success": true,
+    "message": "Events retrieved successfully",
+    "data": [
+        {
+            "id": 7,
+            "title": "AI Agents & RAG Pipeline Engineering",
+            "description": "Building production-grade retrieval-augmented generation systems with vector databases and tool calling.",
+            "category": "tech",
+            "date": "2027-01-03T04:00:00.000Z",
+            "location": "Gulshan Avenue Digital Hub, Dhaka",
+            "total_seats": 55,
+            "available_seats": 55,
+            "price": "1900.00",
+            "organizer_id": 4,
+            "created_at": "2026-12-02T01:07:04.244Z",
+            "updated_at": "2026-12-02T01:07:04.244Z"
+        },
+        {
+            "id": 6,
+            "title": "WebSockets & Real-Time Collaboration Engines",
+            "description": "Building low-latency multiplayer apps using Socket.io, CRDTs, and Redis Pub/Sub.",
+            "category": "tech",
+            "date": "2026-12-28T09:00:00.000Z",
+            "location": "Mohakhali DOHS Innovation Hub, Dhaka",
+            "total_seats": 50,
+            "available_seats": 50,
+            "price": "1450.00",
+            "organizer_id": 4,
+            "created_at": "2026-12-01T08:31:55.851Z",
+            "updated_at": "2026-12-01T08:31:55.851Z"
+        }
+    ]
+}
+```
+
+#### Get Single Event by ID
+
+- **Endpoint:** `GET /events/:id`
+- **Access:** Public
+- **Success Response (200 OK):**
+
+```json
+{
+    "success": true,
+    "message": "Events retrieved successfully",
+    "data": {
+        "id": 7,
+        "title": "AI Agents & RAG Pipeline Engineering",
+        "description": "Building production-grade retrieval-augmented generation systems with vector databases and tool calling.",
+        "category": "tech",
+        "date": "2027-01-03T04:00:00.000Z",
+        "location": "Gulshan Avenue Digital Hub, Dhaka",
+        "total_seats": 55,
+        "available_seats": 55,
+        "price": "1900.00",
+        "organizer_id": 4,
+        "created_at": "2026-12-02T01:07:04.244Z",
+        "updated_at": "2026-12-02T01:07:04.244Z",
+        "organizer": {
+            "id": 4,
+            "name": "Stokes",
+            "email": "stokes@eventhive.com"
         }
     }
 }
