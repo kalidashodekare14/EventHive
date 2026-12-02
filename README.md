@@ -2,10 +2,10 @@
 
 **EventHive** is a scalable, modular backend platform for managing community events, ticket reservations with seat-count inventory, and role-based event organization. It supports role-based access control (Attendee and Organizer), secure JWT authentication, and database-level seat availability constraints to prevent overbooking. Built with **Node.js**, **Express.js**, **TypeScript**, and **PostgreSQL**.
 
-## Live Deployment & Links
+## Live Deployment & Interview Video Links
 
 - **Live API / App URL:** [https://event-hive-steel-alpha.vercel.app/](https://event-hive-steel-alpha.vercel.app)
-- **Interview / Walkthrough Video:** [https://your-video-link.com](https://your-video-link.com)
+- **Interview / Walkthrough Video:** [https://drive.google.com/file/d/1msBDe8_NJZhm9ArQ7hLa9dP_pJbxJ8V0/view?usp=sharing](https://drive.google.com/file/d/1msBDe8_NJZhm9ArQ7hLa9dP_pJbxJ8V0/view?usp=sharing)
 
 ---
 
