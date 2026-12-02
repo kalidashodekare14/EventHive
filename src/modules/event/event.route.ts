@@ -8,7 +8,7 @@ const router = Router();
 router.post("/", auth(USER_ROLE.organizer), eventController.eventCreate);
 router.get("/", eventController.allEvents);
 router.get("/:id", eventController.singelEvents);
-router.put("/:id", auth(USER_ROLE.organizer), eventController.eventUpdate);
+router.patch("/:id", auth(USER_ROLE.organizer), eventController.eventUpdate);
 router.delete("/:id", auth(USER_ROLE.organizer), eventController.eventDelete);
 
 export const eventRouter = router;
