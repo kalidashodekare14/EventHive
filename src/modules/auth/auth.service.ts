@@ -54,6 +54,10 @@ const loginFromDB = async (payload: TLogin) => {
     [email],
   );
 
+  if (user.rowCount === 0) {
+    throw new AppError("Invalid email or password", 401);
+  }
+
   const mathPassword = await bcrypt.compare(password, user.rows[0].password);
 
   if (!mathPassword) {
