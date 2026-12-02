@@ -4,7 +4,7 @@
 
 ## Live Deployment & Interview Video Links
 
-- **Live API URL:** [https://event-hive-steel-alpha.vercel.app/](https://event-hive-steel-alpha.vercel.app)
+- **Live Deployment URL:** [https://event-hive-steel-alpha.vercel.app/](https://event-hive-steel-alpha.vercel.app)
 - **Interview Video:** [https://drive.google.com/file/d/1msBDe8_NJZhm9ArQ7hLa9dP_pJbxJ8V0/view?usp=sharing](https://drive.google.com/file/d/1msBDe8_NJZhm9ArQ7hLa9dP_pJbxJ8V0/view?usp=sharing)
 
 ---
