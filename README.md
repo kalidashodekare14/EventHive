@@ -255,3 +255,18 @@ JWT_EXPIRES_IN=7d
     }
 }
 ```
+
+#### Delete Event
+
+- **Endpoint:** `DELETE /events/:id`
+- **Access:** Protected (organizer role who created the event)
+- **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
+- **Success Response (200 OK):**
+
+```json
+{
+    "success": true,
+    "message": "Event deleted successfully",
+    "data": null
+}
+```
