@@ -82,7 +82,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-- ** Success Response: (201 Ok) **
+- ** Success Response: (200 Ok) **
 
 ```json
 {
@@ -233,7 +233,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-- ** Success Response: (201 Created) **
+- ** Success Response: (200 Ok) **
 
 ```json
 {
