@@ -270,3 +270,88 @@ JWT_EXPIRES_IN=7d
     "data": null
 }
 ```
+
+### 1. Bookings Module
+
+#### Book Event Tickets
+
+- **Endpoint:** `POST /bookings`
+- **Access:** Protected (attendee or organizer)
+- **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
+- **Request Body:**
+```json
+{
+  "event_id": 9,
+  "tickets_booked": 5
+}
+```
+
+- ** Success Response: (201 Created) **
+
+```json
+{
+    "success": true,
+    "message": "Tickets booked successfully",
+    "data": {
+        "id": 9,
+        "event_id": 9,
+        "attendee_id": 2,
+        "tickets_booked": 5,
+        "total_price": "10000.00",
+        "status": "confirmed",
+        "created_at": "2026-12-02T01:53:33.836Z",
+        "updated_at": "2026-12-02T01:53:33.836Z"
+    }
+}
+```
+
+#### Get User Bookings
+
+- **Endpoint:** `GET /bookings`
+- **Access:** Protected (any authenticated user; returns only the bookings of req.user.id, newest first)
+- **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
+- **Request Body:**
+```json
+{
+    "success": true,
+    "message": "Bookings retrieved successfully",
+    "data": [
+        {
+            "id": 9,
+            "tickets_booked": 5,
+            "total_price": "10000.00",
+            "status": "confirmed",
+            "created_at": "2026-12-02T01:53:33.836Z",
+            "event": {
+                "id": 9,
+                "title": "AI Agents & RAG Pipeline Engineering",
+                "date": "2027-01-03T04:00:00+00:00",
+                "location": "Gulshan Avenue Digital Hub, Dhaka"
+            }
+        }
+    ]
+}
+```
+
+#### Cancel Booking
+
+- **Endpoint:** `PATCH /bookings/:id/cancel`
+- **Access:** Protected (any authenticated user, attendee or organizer, who owns the booking)
+- **Headers:** Authorization: Bearer <JWT_TOKEN> (or Authorization: <JWT_TOKEN>)
+- **Request Body:**
+```json
+{
+    "success": true,
+    "message": "Booking cancelled successfully",
+    "data": {
+        "id": 9,
+        "event_id": 9,
+        "attendee_id": 2,
+        "tickets_booked": 5,
+        "total_price": "10000.00",
+        "status": "cancelled",
+        "created_at": "2026-12-02T01:53:33.836Z",
+        "updated_at": "2026-12-02T02:00:10.160Z"
+    }
+}
+```
