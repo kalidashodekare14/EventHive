@@ -37,7 +37,7 @@ JWT_EXPIRES_IN=7d
 
 ### 1. Authentication
 
-#### Register User
+#### 1. Register User
 
 - **Endpoint:** `POST /auth/signup`
 - **Access:** Public
@@ -69,7 +69,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-#### Login User
+#### 2. Login User
 
 - **Endpoint:** `POST /auth/login`
 - **Access:** Public
@@ -100,9 +100,9 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-### 2. Events Module
+### 2. Events
 
-#### Create Event
+#### 3. Create Event
 
 - **Endpoint:** `POST /events`
 - **Access:** Protected (organizer role only)
@@ -144,7 +144,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-#### Get All Events (With Optional Search Query)
+#### 4. Get All Events (With Optional Search Query)
 
 - **Endpoint:** `GET /events (or GET /events?search=Agents)`
 - **Access:** Public
@@ -187,7 +187,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-#### Get Single Event by ID
+#### 5. Get Single Event by ID
 
 - **Endpoint:** `GET /events/:id`
 - **Access:** Public
@@ -219,7 +219,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-#### Update Event
+#### 6. Update Event
 
 - **Endpoint:** `PATCH /events/:id`
 - **Access:** Protected (organizer role who created the event; any other user gets 403)
@@ -256,7 +256,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-#### Delete Event
+#### 7. Delete Event
 
 - **Endpoint:** `DELETE /events/:id`
 - **Access:** Protected (organizer role who created the event)
@@ -271,9 +271,9 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-### 1. Bookings Module
+### 3. Bookings
 
-#### Book Event Tickets
+#### 8. Book Event Tickets
 
 - **Endpoint:** `POST /bookings`
 - **Access:** Protected (attendee or organizer)
@@ -305,7 +305,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-#### Get User Bookings
+#### 9. Get User Bookings
 
 - **Endpoint:** `GET /bookings`
 - **Access:** Protected (any authenticated user; returns only the bookings of req.user.id, newest first)
@@ -333,7 +333,7 @@ JWT_EXPIRES_IN=7d
 }
 ```
 
-#### Cancel Booking
+#### 10. Cancel Booking
 
 - **Endpoint:** `PATCH /bookings/:id/cancel`
 - **Access:** Protected (any authenticated user, attendee or organizer, who owns the booking)
