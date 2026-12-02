@@ -48,7 +48,7 @@ JWT_EXPIRES_IN=7d
   "password": "anthony123",
   "role": "organizer"
 }
-
+```
 - ** Success Response: (201 Created) **
 ```json
 {
