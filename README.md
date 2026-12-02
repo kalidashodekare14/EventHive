@@ -14,9 +14,11 @@
 ### 1. Clone the repository
 
 ````bash
-git clone [https://github.com/kalidashodekare14/EventHive.git](https://github.com/kalidashodekare14/EventHive.git)
+git clone https://github.com/kalidashodekare14/EventHive.git
 cd EventHive
 npm run install
+
+````
 
 ## Environment Variables (`.env.example`)
 
@@ -27,7 +29,7 @@ PORT=5000
 DATABASE_URL=postgresql://username:password@localhost:5432/database_name
 JWT_SECRET=your_jwt_secret_key
 JWT_EXPIRES_IN=7d
-
+```
 
 ## API Endpoint Documentation
 
