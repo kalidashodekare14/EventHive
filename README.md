@@ -13,12 +13,12 @@
 
 ### 1. Clone the repository
 
-````bash
+```bash
 git clone https://github.com/kalidashodekare14/EventHive.git
 cd EventHive
 npm run install
 
-````
+```
 
 ## Environment Variables (`.env.example`)
 
@@ -38,9 +38,11 @@ JWT_EXPIRES_IN=7d
 ### 1. Authentication
 
 #### Register User
+
 - **Endpoint:** `POST /auth/signup`
 - **Access:** Public
 - **Request Body:**
+
 ```json
 {
   "name": "Kevin Claxton",
@@ -49,18 +51,51 @@ JWT_EXPIRES_IN=7d
   "role": "organizer"
 }
 ```
+
 - ** Success Response: (201 Created) **
+
+```json
+{
+  "success": true,
+  "message": "User registered successfully",
+  "data": {
+    "id": 7,
+    "name": "Kevin Claxton",
+    "email": "kevin@eventhive.com",
+    "role": "organizer",
+    "created_at": "2026-12-02T00:50:29.750Z",
+    "updated_at": "2026-12-02T00:50:29.750Z"
+  }
+}
+```
+
+#### Login User
+
+- **Endpoint:** `POST /auth/login`
+- **Access:** Public
+- **Request Body:**
+
+```json
+{
+  "email": "kevin@eventhive.com",
+  "password": "anthony123"
+}
+```
+
+- ** Success Response: (201 Created) **
+
 ```json
 {
     "success": true,
-    "message": "User registered successfully",
+    "message": "Login successful",
     "data": {
-        "id": 7,
-        "name": "Kevin Claxton",
-        "email": "kevin@eventhive.com",
-        "role": "organizer",
-        "created_at": "2026-12-02T00:50:29.750Z",
-        "updated_at": "2026-12-02T00:50:29.750Z"
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6Im9yZ2FuaXplciIsImlhdCI6MTc5NjE3MzE4NSwiZXhwIjoxNzk2Nzc3OTg1fQ.XFaZvbhWQm-EXhl60yQY2Fhl9i0OOiRDXXW-x6i7-gs",
+        "user": {
+            "id": 7,
+            "name": "Kevin Claxton",
+            "email": "kevin@eventhive.com",
+            "role": "organizer"
+        }
     }
 }
-````
+```
