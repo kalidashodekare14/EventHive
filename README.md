@@ -1,7 +1,5 @@
 # EventHive
 
-# EventHive
-
 **EventHive** is a scalable, modular backend platform for managing community events, ticket reservations with seat-count inventory, and role-based event organization. It supports role-based access control (Attendee and Organizer), secure JWT authentication, and database-level seat availability constraints to prevent overbooking. Built with **Node.js**, **Express.js**, **TypeScript**, and **PostgreSQL**.
 
 ## Live Deployment & Links
